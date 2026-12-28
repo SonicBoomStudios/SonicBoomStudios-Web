@@ -8,10 +8,35 @@
   <meta name="description" content="Explore Sky Dynasty, Whispers of Steel and Starlight Heavens from SonicBoom Studios, and discover ArkaEngine, Chitra Studio and VegaMotion.">
   <link rel="preload" as="font" href="assets/webfonts/anton.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="welcome.css">
+  <script src="welcome.js" defer></script>
   <script src="studio.js" defer></script>
   <script src="home.js" defer></script>
 </head>
 <body>
+<dialog id="loader" class="loader" aria-label="Welcome to SonicBoom Studios">
+  <div class="loader-bg"></div>
+  <div class="loader-glow"></div>
+  <div class="loader-stage">
+    <div class="loader-particle-shell">
+      <div class="sonic-flare" aria-hidden="true"></div>
+      <div class="sonic-tunnel" aria-hidden="true"></div>
+      <div class="sonic-axis" aria-hidden="true"></div>
+      <div class="sonic-singularity" aria-hidden="true"></div>
+      <div class="sonic-core" aria-hidden="true"></div>
+      <div class="loader-logo-wrap">
+        <img src="images/sonicboom_logo.png" class="loader-logo" alt="Sonic Boom Studios logo" />
+      </div>
+    </div>
+    <div class="loader-copy">
+      <div class="loader-title">SonicBoom Studios Inc.</div>
+      <div class="loader-dots">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+  <button type="button" autofocus>Skip intro</button>
+</dialog>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></symbol>
 </svg>

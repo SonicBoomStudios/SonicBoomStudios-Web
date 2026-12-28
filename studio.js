@@ -22,7 +22,7 @@ const closeMenu = () => menu.setAttribute('aria-expanded', 'false');
 menu.onclick = () => menu.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') !== 'true');
 document.addEventListener('click', event => { if (!menu.contains(event.target)) closeMenu(); });
 document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
-document.querySelectorAll('dialog').forEach(dialog => {
+document.querySelectorAll('dialog:has(.close)').forEach(dialog => {
   dialog.querySelector('.close').onclick = () => dialog.close();
   dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
 });

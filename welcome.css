@@ -1,0 +1,360 @@
+html:has(#loader[open]) { overflow: hidden; }
+#loader::backdrop { background: transparent; }
+#loader[open] {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+#loader button {
+  position: absolute;
+  right: 4vw;
+  bottom: 4vh;
+  padding: 12px;
+  font-size: 13px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #c2d8f1;
+  z-index: 6;
+}
+#loader button:hover { color: white; }
+.loader-boom-canvas { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+
+.loader.exiting .loader-stage {
+  animation: loaderStageCollapse 0.9s cubic-bezier(0.78, 0, 0.22, 1) both;
+}
+
+.loader.exiting .loader-bg {
+  animation: loaderBackdropCollapse 0.9s cubic-bezier(0.78, 0, 0.22, 1) both;
+}
+
+.loader.exiting .loader-glow {
+  animation: loaderGlowCollapse 0.9s cubic-bezier(0.78, 0, 0.22, 1) both;
+}
+
+.loader.exiting .loader-particle-shell {
+  animation: loaderShellCollapse 0.9s cubic-bezier(0.78, 0, 0.22, 1) both;
+}
+
+.loader.exiting .loader-boom-canvas {
+  animation: loaderRaysFade 0.48s ease-out both;
+}
+
+.loader.exiting .loader-copy {
+  animation: loaderCopyCollapse 0.55s ease-in both;
+}
+
+.loader::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle, #fff 0%, #dff6ff 24%, rgba(44,150,255,0.82) 48%, transparent 72%);
+  box-shadow:
+    0 0 34px rgba(255,255,255,0.96),
+    0 0 110px rgba(69,164,255,0.82),
+    0 0 210px rgba(39,105,255,0.54);
+  transform: translate(-50%, -50%) scale(0.4);
+}
+
+.loader.exiting::after {
+  animation: loaderImpactCore 0.9s cubic-bezier(0.78, 0, 0.22, 1) both;
+}
+
+.loader-bg {
+  position: absolute;
+  inset: 0;
+  background: #000;
+}
+
+.loader-glow {
+  position: absolute;
+  width: min(86vw, 52rem);
+  height: min(86vw, 52rem);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(214,241,255,0.16) 0%, rgba(55,145,255,0.08) 30%, transparent 66%),
+    conic-gradient(from 90deg, transparent, rgba(103,232,249,0.08), transparent 34%, rgba(80,135,255,0.09), transparent 70%);
+  filter: blur(22px);
+  opacity: 0;
+  animation: loaderGlowPulse 5.6s ease-out forwards;
+}
+
+.loader-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  transition: transform 0.7s ease, filter 0.7s ease;
+  will-change: opacity, transform, filter;
+}
+
+.loader-particle-shell {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(78vw, 760px);
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  will-change: transform;
+}
+
+.sonic-axis, .sonic-core, .sonic-tunnel, .sonic-flare {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  pointer-events: none;
+  transform: none;
+}
+
+.sonic-axis {
+  width: min(68vw, 660px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(130,205,255,0.45) 48%, rgba(255,255,255,0.95) 50%, rgba(130,205,255,0.45) 52%, transparent 100%);
+  box-shadow: 0 0 28px rgba(99,179,255,0.55);
+  opacity: 0;
+  z-index: 1;
+  animation: sonicAxis 5.6s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+
+.sonic-tunnel {
+  width: min(76vw, 680px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(255,255,255,0.22) 0 1.5%, transparent 2.5%),
+    repeating-radial-gradient(circle, transparent 0 9%, rgba(114,196,255,0.11) 9.5%, transparent 11.5%);
+  mask-image: radial-gradient(circle, #000 0 68%, transparent 72%);
+  opacity: 0;
+  z-index: 1;
+  animation: sonicTunnel 5.6s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+
+.sonic-core {
+  width: clamp(42px, 8vw, 78px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(205,238,255,0.96) 18%, rgba(72,170,255,0.42) 42%, transparent 68%);
+  box-shadow:
+    0 0 32px rgba(255,255,255,0.8),
+    0 0 88px rgba(65,160,255,0.58),
+    0 0 150px rgba(37,101,220,0.32);
+  z-index: 2;
+  animation: sonicCore 5.6s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+
+.sonic-singularity {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: clamp(14px, 2.4vw, 24px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(188,231,255,0.94) 38%, rgba(45,136,255,0.24) 68%, transparent 100%);
+  z-index: 5;
+  opacity: 0;
+  animation: singularityWiggle 5.6s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+
+.sonic-flare {
+  width: min(82vw, 720px);
+  height: min(82vw, 720px);
+  border-radius: 50%;
+  background:
+    conic-gradient(from 12deg, transparent 0deg, rgba(132,212,255,0.18) 18deg, transparent 32deg, transparent 70deg, rgba(255,255,255,0.14) 82deg, transparent 96deg, transparent 180deg, rgba(80,145,255,0.16) 198deg, transparent 216deg, transparent 292deg, rgba(175,231,255,0.14) 306deg, transparent 322deg);
+  filter: blur(1px);
+  mix-blend-mode: screen;
+  opacity: 0;
+  z-index: 1;
+  animation: sonicFlare 5.6s ease-in-out forwards;
+}
+
+.loader-logo-wrap {
+  position: relative;
+  width: 68%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  opacity: 0;
+  transform: scale(0.82);
+  animation: logoEmerges 5.6s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+
+.loader-logo {
+  width: 100%;
+  max-width: 620px;
+  height: auto;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 0 18px rgba(255,255,255,0.22))
+    drop-shadow(0 0 48px rgba(37, 101, 220, 0.34));
+}
+
+.loader-copy {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(28px, 6vh, 64px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  text-align: center;
+  opacity: 0;
+  animation: loaderCopyEmerges 5.6s ease-out forwards;
+}
+
+.loader-title {
+  font-size: clamp(1rem, 1.8vw, 1.28rem);
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.92);
+}
+
+.loader-dots { display: flex; gap: 0.55rem; }
+
+.loader-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.82);
+  animation: loaderDot 1.2s ease-in-out infinite;
+}
+
+.loader-dots span:nth-child(2) { animation-delay: 0.18s; }
+.loader-dots span:nth-child(3) { animation-delay: 0.36s; }
+
+@keyframes loaderGlowPulse {
+  0%, 34% { transform: scale(0.42) rotate(0deg); opacity: 0; }
+  52% { transform: scale(1.08) rotate(10deg); opacity: 0.9; }
+  100% { transform: scale(1.02) rotate(18deg); opacity: 0.62; }
+}
+
+@keyframes singularityWiggle {
+  0% { opacity: 0; transform: scale(0.45); filter: blur(8px); }
+  8% { opacity: 1; transform: scale(0.82); filter: blur(3px) brightness(1.1); }
+  15% { transform: scale(1.08); filter: blur(1px) brightness(1.3); }
+  22% { transform: scale(0.92); filter: blur(0) brightness(0.95); }
+  29% { opacity: 1; transform: scale(1.18); filter: blur(0) brightness(1.5); }
+  35% { opacity: 1; transform: scale(2.25); filter: blur(0); }
+  41%, 100% { opacity: 0; transform: scale(0.28); filter: blur(10px); }
+}
+
+@keyframes sonicCore {
+  0%, 33% { opacity: 0; transform: scale(0.12); filter: blur(10px); }
+  36% { opacity: 1; transform: scale(1.75); filter: blur(0); }
+  48% { opacity: 0.78; transform: scale(0.84); filter: blur(1px); }
+  78% { opacity: 0.34; transform: scale(1.04); filter: blur(4px); }
+  100% { opacity: 0.18; transform: scale(1.14); filter: blur(6px); }
+}
+
+@keyframes sonicTunnel {
+  0%, 34% { opacity: 0; transform: scale(0.18) rotate(0deg); filter: blur(12px); }
+  48% { opacity: 0.58; }
+  72% { opacity: 0.18; transform: scale(1.1) rotate(18deg); filter: blur(1px); }
+  100% { opacity: 0.08; transform: scale(1.2) rotate(32deg); filter: blur(5px); }
+}
+
+@keyframes sonicAxis {
+  0%, 32% { opacity: 0; transform: scaleX(0.04); }
+  39% { opacity: 0.65; transform: scaleX(0.72); }
+  52% { opacity: 0.24; transform: scaleX(1.08); }
+  64% { opacity: 0.12; transform: scaleX(0.88); }
+  100% { opacity: 0; transform: scaleX(0.18); }
+}
+
+@keyframes sonicFlare {
+  0%, 34% { opacity: 0; transform: scale(0.2) rotate(-18deg); }
+  45% { opacity: 0.58; }
+  72% { opacity: 0.2; transform: scale(1.05) rotate(26deg); }
+  100% { opacity: 0.08; transform: scale(1.16) rotate(52deg); }
+}
+
+@keyframes logoEmerges {
+  0% { opacity: 0; transform: scale(0.72); filter: blur(14px); }
+  26% { opacity: 0; transform: scale(0.72); filter: blur(14px); }
+  46% { opacity: 0.72; transform: scale(1.06); filter: blur(2px); }
+  62% { opacity: 0.92; transform: scale(0.97); filter: blur(0); }
+  100% { opacity: 0.96; transform: scale(1.00); filter: blur(0); }
+}
+
+@keyframes loaderCopyEmerges {
+  0%, 42% { opacity: 0; transform: translateY(14px); }
+  66% { opacity: 0.85; transform: translateY(0); }
+  100% { opacity: 0.92; transform: translateY(0); }
+}
+
+@keyframes loaderDot {
+  0%, 80%, 100% { transform: scale(0.55); opacity: 0.35; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes loaderStageCollapse {
+  0% { transform: scale(1) translateY(0); filter: blur(0); opacity: 1; }
+  100% { transform: scale(0.12) translateY(0); filter: blur(12px); opacity: 0; }
+}
+
+@keyframes loaderBackdropCollapse {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes loaderGlowCollapse {
+  0% { opacity: 0.62; transform: scale(1.02); }
+  100% { opacity: 0; transform: scale(4.5); filter: blur(40px); }
+}
+
+@keyframes loaderShellCollapse {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  40% { transform: translate(-50%, -50%) scale(1.22); opacity: 0.85; }
+  100% { transform: translate(-50%, -50%) scale(0.04); opacity: 0; }
+}
+
+@keyframes loaderRaysFade {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes loaderCopyCollapse {
+  0% { opacity: 0.92; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(14px) scale(0.95); }
+}
+
+@keyframes loaderImpactCore {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+  18% { opacity: 0.96; transform: translate(-50%, -50%) scale(1.1); }
+  54% { opacity: 0.72; transform: translate(-50%, -50%) scale(0.75); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(4.5); filter: blur(14px); }
+}
+
+@media (max-width: 720px), (max-height: 520px) {
+  #loader button { top: 12px; bottom: auto; }
+  .loader-title { font-size: min(3.6vw, 16px); letter-spacing: .28em; }
+  .loader-particle-shell { width: min(90vw, 108vh); }
+  .loader-copy { bottom: 4vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #loader[open] { display: none; }
+}
