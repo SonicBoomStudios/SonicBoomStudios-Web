@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b10">
+  <title>ArkaEngine — SonicBoom Studios</title>
+  <meta name="description" content="Explore ArkaEngine, a C++20 and Vulkan 3D game engine for Windows. Tour the editor, inspect a script and compare measured frame times.">
+  <link rel="preload" as="font" href="assets/webfonts/anton.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="studio.css">
+  <script src="studio.js" defer></script>
+  <link rel="icon" href="images/arka/icon.png">
+  <link rel="stylesheet" href="arka.css">
+  <script defer src="arka.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></symbol>
+</svg>
+<header>
+  <a href="index.html#home"><img class="logo" src="images/sonicboom_logo.png" alt="SonicBoom Studios home"></a>
+  <nav id="navigation" aria-label="Main"><a href="index.html#home">Home</a><a href="index.html#games">Games</a><a href="index.html#apps" aria-current="location">Apps</a><a href="index.html#studio">Studio</a></nav>
+  <button class="contact" data-contact>Get in touch <svg class="up"><use href="#arrow"/></svg></button>
+  <button id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation"><span></span><span></span></button>
+</header>
+<main>
+  <section class="ae-hero">
+    <div class="intro">
+      <div class="label">3D game engine</div>
+      <h1>ArkaEngine</h1>
+      <p>Build large worlds in C++20 and Vulkan. Sculpt terrain, script gameplay and package a Windows game in one editor.</p>
+      <div class="actions">
+        <a class="primary" href="#gallery">Tour the editor <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="spec-link" href="#specs">Technical specs</a>
+      </div>
+    </div>
+    <div class="showcase">
+      <img id="hero-screen" src="images/arka/1.jpg" fetchpriority="high" alt="ArkaEngine scene editor with hierarchy and asset browser">
+      <div class="switcher" role="group" aria-label="Preview mode">
+        <button aria-pressed="true">Editor</button><button aria-pressed="false">Game view</button>
+      </div>
+    </div>
+  </section>
+  <div class="jump">
+    <a href="#gallery">Editor tour</a><a href="#features">Features</a><a href="#scripting">Scripting</a><a href="#performance">Performance</a><a href="#specs">Specs</a>
+  </div>
+  <section id="gallery" class="block" aria-label="Editor screenshots" aria-roledescription="carousel">
+    <div class="label">Inside ArkaEngine</div>
+    <div class="gallery-heading">
+      <h2>Editor tour</h2>
+      <div class="step">
+        <button class="circle prev" aria-label="Previous screenshot"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button class="circle next" aria-label="Next screenshot"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+    <div class="shots">
+      <a href="images/arka/1.jpg"><img loading="lazy" draggable="false" src="images/arka/1.jpg" alt="Scene editor and Asset Browser"></a>
+      <a href="images/arka/2.jpg"><img loading="lazy" draggable="false" src="images/arka/2.jpg" alt="Game view"></a>
+      <a href="images/arka/3.jpg"><img loading="lazy" draggable="false" src="images/arka/3.jpg" alt="Procedural sky settings"></a>
+      <a href="images/arka/4.jpg"><img loading="lazy" draggable="false" src="images/arka/4.jpg" alt="Post-process volume"></a>
+      <a href="images/arka/5.jpg"><img loading="lazy" draggable="false" src="images/arka/5.jpg" alt="Sun and cascaded shadows"></a>
+      <a href="images/arka/6.jpg"><img loading="lazy" draggable="false" src="images/arka/6.jpg" alt="Audio event editor"></a>
+      <a href="images/arka/7.jpg"><img loading="lazy" draggable="false" src="images/arka/7.jpg" alt="Director timeline"></a>
+      <a href="images/arka/8.jpg"><img loading="lazy" draggable="false" src="images/arka/8.jpg" alt="C++ editor and Code Explorer"></a>
+      <a href="images/arka/9.jpg"><img loading="lazy" draggable="false" src="images/arka/9.jpg" alt="Levels and sublevels"></a>
+      <a href="images/arka/10.jpg"><img loading="lazy" draggable="false" src="images/arka/10.jpg" alt="LogicFlow level graph"></a>
+      <a href="images/arka/11.jpg"><img loading="lazy" draggable="false" src="images/arka/11.jpg" alt="Rendering preferences"></a>
+      <a href="images/arka/12.jpg"><img loading="lazy" draggable="false" src="images/arka/12.jpg" alt="Code workspace and output"></a>
+      <a href="images/arka/13.jpg"><img loading="lazy" draggable="false" src="images/arka/13.jpg" alt="Directional light properties"></a>
+      <a href="images/arka/14.jpg"><img loading="lazy" draggable="false" src="images/arka/14.jpg" alt="Night exterior"></a>
+    </div>
+    <div class="legend" aria-live="polite"><b id="position"></b><span id="shot-name"></span><button id="expand" aria-label="Expand screenshot">Expand <svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
+  </section>
+  <section class="block tools" id="features">
+    <div>
+      <div class="label">Workflow</div>
+      <h2>Build the world</h2>
+      <div class="tools-list">
+        <details open name="tools" data-shot="14">
+          <summary>Terrain and streaming</summary>
+          <p>Sculpt hills, carve roads and paint up to eight surface layers. Set slope and altitude rules for foliage. Six terrain detail levels and distance-based sublevel streaming keep distant scenery manageable.</p>
+        </details>
+        <details name="tools" data-shot="5">
+          <summary>Lighting and materials</summary>
+          <p>Preview materials as you connect nodes. Light the scene with up to 1,024 clustered lights, cascaded sun shadows and a procedural sky. Ray-traced global illumination probes require GPU ray queries.</p>
+        </details>
+        <details name="tools" data-shot="7">
+          <summary>Animation, effects and audio</summary>
+          <p>Build GPU particle effects with graphs and custom GLSL modules. In Director, keyframe cameras and script values, cut between shots and place sounds on the timeline.</p>
+        </details>
+        <details name="tools" data-shot="11">
+          <summary>Profiling and packaging</summary>
+          <p>Inspect GPU time by render stage and capture frame spikes. Package a Development or Release build from the editor. Release builds leave the editor out of the game.</p>
+        </details>
+      </div>
+    </div>
+    <img id="feature-image" loading="lazy" src="images/arka/14.jpg" alt="Night exterior">
+  </section>
+  <section class="block split" id="scripting">
+    <div>
+      <div class="label">Gameplay</div>
+      <h2>Code or nodes</h2>
+      <p>Write C++ classes with lifecycle events or connect LogicFlow nodes visually. Game code compiles into a separate Game.dll that the editor and standalone player load.</p>
+      <p>This script rotates an object around its Y axis. Change <code>degreesPerSecond</code> in the Inspector to adjust the speed.</p>
+      <a class="contact" href="#gallery" id="logic">See LogicFlow <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="source">
+      <div>Spin.cpp <button id="copy">Copy code</button></div>
+      <pre><code><em>class</em> Spin : <em>public</em> AE_Script
+{
+<em>public</em>:
+    <em>float</em> degreesPerSecond = 90.0f;
+
+    <em>void</em> Update(float deltaTime) override
+    {
+        Transform().rotation.y +=
+            glm::radians(degreesPerSecond) * deltaTime;
+    }
+
+    <em>void</em> Fields(AE_ScriptFields&amp; fields) override
+    {
+        fields.Float(<span>"degreesPerSecond"</span>, degreesPerSecond);
+    }
+};
+AE_REGISTER_SCRIPT(Spin)</code></pre>
+    </div>
+  </section>
+  <section class="block split" id="performance">
+    <div>
+      <div class="label">B04 stress test</div>
+      <h2>100,001 objects<br>in view</h2>
+      <p>In this scene, persistent batches and GPU culling reduced frame time from 42.7 to 17.7 milliseconds. Both options are off by default. GPU frustum culling covers plain opaque objects seen by the main camera.</p>
+    </div>
+    <figure>
+      <figcaption>Frame time · Lower is better</figcaption>
+      <div class="bar">Standard <b>42.7 ms</b></div>
+      <div class="bar" style="--value:54.57%">Persistent batches <b>23.3 ms</b></div>
+      <div class="bar" style="--value:41.45%">With GPU culling <b>17.7 ms</b></div>
+      <small>ArkaEngine benchmark, 17 December 2026. AMD Radeon RX 9070 XT, 1936 × 1119 viewport, Release build. One 120-second capture per configuration. Game performance will vary.</small>
+    </figure>
+  </section>
+  <section class="block split" id="specs">
+    <div>
+      <div class="label">Compatibility</div>
+      <h2>Technical specs</h2>
+      <p>Windows is the development and test platform. The engine currently targets single-player desktop games. Multiplayer, VR, mobile and console targets are unsupported.</p>
+      <button class="primary" data-contact>Ask about ArkaEngine <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+    <dl>
+      <dt>Toolchain</dt><dd>C++20 · Visual Studio 2022 or newer</dd>
+      <dt>Graphics</dt><dd>Vulkan-capable GPU · Forward renderer · GLSL to SPIR-V</dd>
+      <dt>Terrain</dt><dd>33 to 8,193 height samples per side · 6 levels of detail</dd>
+      <dt>Physics</dt><dd>Jolt 5.6 · 60 Hz default fixed step · 32 collision layers</dd>
+      <dt>Assets</dt><dd>FBX, OBJ · PNG, JPG, TGA, BMP, HDR, EXR</dd>
+      <dt>Audio</dt><dd>miniaudio · WAV, MP3, OGG, FLAC</dd>
+      <dt>Scene files</dt><dd>Readable JSON with stable object IDs</dd>
+    </dl>
+  </section>
+  <div class="project-links">
+    <a class="prev" href="index.html#apps"><svg><use href="#arrow"/></svg> All apps</a>
+    <a href="chitra-studio.html">Chitra Studio <svg><use href="#arrow"/></svg></a>
+  </div>
+</main>
+<dialog id="viewer" aria-label="ArkaEngine gallery">
+  <button class="close circle" aria-label="Close">×</button>
+  <div class="media">
+    <img id="preview" alt="">
+    <button class="circle prev" aria-label="Previous image"><svg><use href="#arrow"/></svg></button>
+    <button class="circle next" aria-label="Next image"><svg><use href="#arrow"/></svg></button>
+  </div>
+  <div class="viewer-info">
+    <div id="caption" aria-live="polite"></div>
+    <a id="full-size" target="_blank" rel="noopener">Open full size <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div>
+</dialog>
+<footer><a href="index.html#home"><img class="logo" src="images/sonicboom_logo.png" alt="SonicBoom Studios home"></a><small>© 2026 SonicBoom Studios Inc.</small><button class="contact" data-contact>Get in touch <svg class="up"><use href="#arrow"/></svg></button></footer>
+<dialog id="contact" aria-labelledby="contactTitle">
+  <button class="close circle" aria-label="Close">×</button>
+  <form class="inset" action="https://formspree.io/f/mnjwpwqw" method="post">
+    <h2 id="contactTitle">Get in touch</h2>
+    <label>Name<input name="name" autocomplete="name" required></label>
+    <label>Email<input type="email" name="email" autocomplete="email" required></label>
+    <label>Subject<input name="subject" required></label>
+    <label>Message<textarea name="message" rows="4" required></textarea></label>
+    <button class="primary">Send message <svg><use href="#arrow"/></svg></button>
+    <div role="status"></div>
+  </form>
+</dialog>
+</body>
+</html>

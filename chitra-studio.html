@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b10">
+  <title>Chitra Studio — SonicBoom Studios</title>
+  <meta name="description" content="Create 2D animations in Chitra Studio. Arrange artwork in layers, set the timing of each shot and preview the sequence alongside your audio.">
+  <link rel="preload" as="font" href="assets/webfonts/anton.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="studio.css">
+  <script src="studio.js" defer></script>
+  <link rel='icon' href='images/chitra/icon.png'>
+  <link rel='stylesheet' href='chitra.css'>
+  <script defer src='chitra.js'></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></symbol>
+</svg>
+<header>
+  <a href="index.html#home"><img class="logo" src="images/sonicboom_logo.png" alt="SonicBoom Studios home"></a>
+  <nav id="navigation" aria-label="Main"><a href="index.html#home">Home</a><a href="index.html#games">Games</a><a href="index.html#apps" aria-current="location">Apps</a><a href="index.html#studio">Studio</a></nav>
+  <button class="contact" data-contact>Get in touch <svg class="up"><use href="#arrow"/></svg></button>
+  <button id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation"><span></span><span></span></button>
+</header>
+<main>
+  <section class="film-hero">
+    <div class="art"><img src="images/studio/chitra2.jpg" alt="A painted storyboard frame of a child reading by the glow of a tablet" fetchpriority="high"></div>
+    <div class="film-copy">
+      <div class="label">2D animation for Windows</div>
+      <h1>Chitra Studio</h1>
+      <p>Take a short film from character sketches to the final cut. Paint storyboards, animate your cast and mix dialogue in one Windows app.</p>
+      <div class="actions">
+        <a class="primary" href="#gallery">Tour the studio <svg><use href="#arrow"/></svg></a>
+        <a href="#effects">Try the effects <svg class="up"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+  <div class="film-strip">
+    <span>Pencil &amp; brush</span><span>Local generation</span><span>Character voices</span><span>1080p MP4 export</span>
+  </div>
+  <section class="block" id="gallery" aria-label="Chitra Studio tour" aria-roledescription="carousel">
+    <div class="label">Inside Chitra Studio</div>
+    <div class="heading">
+      <h2>One film, one project</h2>
+      <div class="step">
+        <button aria-label="Previous workspace" class="prev circle"><svg><use href="#arrow"/></svg></button>
+        <button aria-label="Next workspace" class="next circle"><svg><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+    <div class="tour">
+      <div>
+        <div class="chapters" role="group" aria-label="Studio workspaces"></div>
+        <div aria-live="polite">
+          <small id="number"></small>
+          <h3 id="chapter"></h3>
+          <p id="description"></p>
+        </div>
+      </div>
+      <div class="shots">
+        <a href="images/chitra/characters.jpg" data-name="Characters" data-description="Start with a description or your own drawing. Build a turnaround sheet with front, side and back views, then save a voice alongside the character. Type _mother in a scene prompt to bring back her face and outfit."><img loading="lazy" src="images/chitra/characters.jpg" alt="Mother’s reference artwork and turnaround sheet"></a>
+        <a href="images/chitra/storyboard.jpg" data-name="Storyboard" data-description="Give each shot a slide. Add characters by name and move, hide or remove each generated layer independently. Choose Pencil, Brush or Pencil + Brush in monochrome or watercolour."><img loading="lazy" src="images/chitra/storyboard.jpg" alt="Storyboard with a painted flight control team and separate layers"></a>
+        <a href="images/studio/chitra3.jpg" data-name="Backgrounds" data-description="Bring in a sketch, photo or 3D blockout. Paint SS keeps the layout and repaints it in your project’s style. Save a sample sheet to keep the look consistent across shots."><img loading="lazy" src="images/studio/chitra3.jpg" alt="A house painted in the project’s watercolour style"></a>
+        <a href="images/studio/chitra2.jpg" data-name="Shots" data-description="Use the slide strip to try different shot orders. Duplicate a frame to explore another take, or add text and images before you animate it."><img loading="lazy" src="images/studio/chitra2.jpg" alt="Bedroom scene in the Sky Dynasty storyboard"></a>
+        <a href="images/chitra/animation.jpg" data-name="Animation" data-description="Select a slide and describe the action. Test a small two-second clip, scrub through the result and redo individual frames. Extend the shot from either end to give a gesture more time."><img loading="lazy" src="images/chitra/animation.jpg" alt="Animation workspace with clip thumbnails and frame timeline"></a>
+        <a href="images/chitra/audio.jpg" data-name="Audio" data-description="Type dialogue and choose a saved character voice. Trim the waveform, adjust levels and add fades or reverb. Export a WAV or send the sound straight to the Sequencer."><img loading="lazy" src="images/chitra/audio.jpg" alt="Audio library and waveform editor"></a>
+        <a href="images/chitra/sequencer.jpg" data-name="Sequencer" data-description="Edit up to 16 video and 16 audio tracks. Ripple trim, slip or stretch a clip, then add camera moves and transitions. Mix the dialogue and effects against the picture."><img loading="lazy" src="images/chitra/sequencer.jpg" alt="Sequencer with video, voice and sound effects tracks"></a>
+        <a href="images/studio/chitra4.jpg" data-name="Final cut" data-description="Set in and out points and check the result in the Program monitor. Export a 1920 × 1080 MP4 at 24 frames per second with H.264 video and AAC sound."><img loading="lazy" src="images/studio/chitra4.jpg" alt="Bedroom shot in the Program monitor above the final edit"></a>
+        <a href="images/chitra/queue.jpg" data-name="Queue" data-description="Queue jobs across workspaces and let them take turns on your graphics card. Move a job up, monitor GPU memory and receive a Windows notification when a job finishes or fails."><img loading="lazy" src="images/chitra/queue.jpg" alt="Generation queue with graphics memory and processor graphs"></a>
+      </div>
+    </div>
+  </section>
+  <section class="block" id="effects">
+    <div class="label">Picture effects</div>
+    <h2>One shot, 42 looks</h2>
+    <div class="compare">
+      <div class="wipe">
+        <div class="tile" id="original"></div>
+        <div class="tile" id="processed"></div>
+        <div class="divider"></div>
+        <input type="range" min="0" max="100" value="42" aria-label="Percentage of original frame visible">
+      </div>
+      <div>
+        <label>Preview an effect<select id="look"></select></label>
+        <p>Drag the divider to compare the original on the left with the selected effect on the right.</p>
+        <p>In the Sequencer, place an effect above your clips and trim it to the moment you want. Adjust strength, fade it in or out, and stack effects in track order.</p>
+        <a class="contact" href="images/chitra/effects.jpg" target="_blank" rel="noopener">See all 42 samples <svg class="up"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+  <section class="block modes">
+    <div class="label">Animation modes</div>
+    <h2>Bring a slide to life</h2>
+    <div class="mode-grid">
+      <article><h3>Poses</h3><p>Describe key poses and keep the rest of the frame still. Set the rhythm from 2 to 24 poses per second.</p></article>
+      <article><h3>Film</h3><p>Turn a painted frame into a few seconds of continuous motion. Describe the action and camera movement.</p></article>
+      <article><h3>Sound</h3><p>Describe what moves and what you hear. LTX-2.5 creates a clip with sound, up to ten seconds long.</p></article>
+      <article><h3>Speak</h3><p>Give a character a line in their saved voice. Lip-sync follows the dialogue, and you can add lines to build a conversation.</p></article>
+    </div>
+  </section>
+  <section class="block setup">
+    <div>
+      <div class="label">Windows 10 &amp; 11</div>
+      <h2>Studio setup</h2>
+      <p>Chitra Studio is in development. A public installer and pricing have yet to be announced.</p>
+      <button class="primary" data-contact>Ask about Chitra <svg><use href="#arrow"/></svg></button>
+    </div>
+    <div>
+      <details open><summary>What runs on my PC?</summary><p>Pictures, animation, lip-sync and character voices run locally after the initial model downloads. Projects share models, and each film keeps its own cast, shots and audio in one folder.</p></details>
+      <details><summary>Which features go online?</summary><p>Optional prompt writing sends slide or sample-video frames to Anthropic’s Claude. Optional sound generation uses ElevenLabs credits. Both services require your own API keys.</p></details>
+      <details><summary>What hardware has been tested?</summary><p>The film models were tested on a Radeon RX 9070 XT with 16 GB of graphics memory and 64 GB of system RAM. Minimum requirements are unconfirmed. Cards with less memory have yet to be tested.</p></details>
+      <details><summary>How large are the models?</summary><p>Film with sound downloads about 41 GB and keeps about 29 GB. Silent film needs about 11 GB and lip-sync about 13 GB. Poses needs no additional animation model.</p></details>
+      <details><summary>What can I export?</summary><p>Export films as 1080p MP4, artwork as PNG and audio as WAV. Commercial usage terms depend on the models and services used.</p></details>
+    </div>
+  </section>
+  <div class="project-links">
+    <a class="prev" href="index.html#apps"><svg><use href="#arrow"/></svg> All apps</a>
+    <a href="vegamotion.html">VegaMotion <svg><use href="#arrow"/></svg></a>
+  </div>
+</main>
+<dialog id="viewer" aria-label="Chitra Studio gallery">
+  <button class="close circle" aria-label="Close">×</button>
+  <div class="media">
+    <img id="preview" alt="">
+    <button class="circle prev" aria-label="Previous image"><svg><use href="#arrow"/></svg></button>
+    <button class="circle next" aria-label="Next image"><svg><use href="#arrow"/></svg></button>
+  </div>
+  <div id="caption" aria-live="polite"></div>
+</dialog>
+<footer><a href="index.html#home"><img class="logo" src="images/sonicboom_logo.png" alt="SonicBoom Studios home"></a><small>© 2026 SonicBoom Studios Inc.</small><button class="contact" data-contact>Get in touch <svg class="up"><use href="#arrow"/></svg></button></footer>
+<dialog id="contact" aria-labelledby="contactTitle">
+  <button class="close circle" aria-label="Close">×</button>
+  <form class="inset" action="https://formspree.io/f/mnjwpwqw" method="post">
+    <h2 id="contactTitle">Get in touch</h2>
+    <label>Name<input name="name" autocomplete="name" required></label>
+    <label>Email<input type="email" name="email" autocomplete="email" required></label>
+    <label>Subject<input name="subject" required></label>
+    <label>Message<textarea name="message" rows="4" required></textarea></label>
+    <button class="primary">Send message <svg><use href="#arrow"/></svg></button>
+    <div role="status"></div>
+  </form>
+</dialog>
+</body>
+</html>
+

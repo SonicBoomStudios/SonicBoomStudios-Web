@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 486">
+<defs>
+ <radialGradient id="bg"><stop stop-color="#263d65"/><stop offset="1" stop-color="#060d1d"/></radialGradient>
+ <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#789ab7" opacity=".25"/></pattern>
+ <g id="runner" stroke="currentColor" stroke-width="6" stroke-linejoin="round" fill="none">
+  <circle cx="48" cy="-128" r="21"/>
+  <path d="M37-109 29-89 0 14M28-85 -42-64 -75-9M28-85 80-35 127-75M-18 9 19 20 78 43 27 144 55 151M-18 9 -62 80 -150 54 -159 81M-2-54 45-43 19 20M-2-54 -18 9"/>
+  <path d="M-2-54 29-89 45-43 -18 9" stroke-width="2"/>
+  <g fill="white" stroke-width="3">
+   <circle cx="29" cy="-89" r="9"/><circle cx="-42" cy="-64" r="8"/><circle cx="-75" cy="-9" r="7"/><circle cx="80" cy="-35" r="8"/><circle cx="127" cy="-75" r="7"/><circle cx="-18" cy="9" r="8"/><circle cx="19" cy="20" r="8"/><circle cx="78" cy="43" r="9"/><circle cx="27" cy="144" r="7"/><circle cx="-62" cy="80" r="8"/><circle cx="-150" cy="54" r="7"/>
+  </g>
+ </g>
+</defs>
+<path fill="url(#bg)" d="M0 0H900V486H0z"/><path fill="url(#grid)" d="M0 0H900V486H0z"/>
+<g transform="translate(525 240)">
+ <use href="#runner" x="-175" color="#607fff" opacity=".19"/>
+ <use href="#runner" x="-94" color="#5fcbff" opacity=".4"/>
+ <use href="#runner" color="#85eaff"/>
+</g>
+<path d="M104 116V62H158M742 62H796V116M796 370V424H742M158 424H104V370" fill="none" stroke="#99bfea" stroke-width="3"/>
+</svg>
