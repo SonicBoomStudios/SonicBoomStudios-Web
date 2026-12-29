@@ -17,12 +17,15 @@ const apps = [
   {
     page: 'arkaengine.html', title: 'ArkaEngine', category: 'Flagship game engine', cover: 'images/studio/arka.jpg',
     tagline: 'The most advanced game engine in the Multiverse.',
+    pricing: '5% royalty on revenue above US$100,000',
   },
   {
     page: 'chitra-studio.html', title: 'Chitra Studio', category: '2D animation', cover: 'images/studio/chitra2.jpg',
+    pricing: 'First month free, then US$24.99/month',
   },
   {
     page: 'vegamotion.html', title: 'VegaMotion', category: 'Video to 3D animation', cover: 'images/studio/vegamotion.jpg',
+    pricing: 'First month free, then US$24.99/month',
   }
 ];
 let current = 0;
@@ -65,5 +68,15 @@ function addCards(items, container) {
 }
 addCards(games, $('#gameList'));
 addCards(apps, $('#appList'));
+for (const app of apps) {
+  const link = document.createElement('a');
+  link.href = app.page + '#licensing';
+  link.textContent = app.title;
+  link.insertAdjacentHTML('beforeend', '<svg class="up" aria-hidden="true"><use href="#arrow"/></svg>');
+  const price = document.createElement('small');
+  price.textContent = app.pricing;
+  link.append(price);
+  $('#license-links').append(link);
+}
 
 

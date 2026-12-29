@@ -28,8 +28,14 @@ document.querySelectorAll('dialog:has(.close)').forEach(dialog => {
 });
 const form = $('form');
 const statusText = $('[role=status]');
+let suggestedSubject = '';
 document.querySelectorAll('[data-contact]').forEach(button => {
   button.onclick = () => {
+    const subject = form.elements.subject;
+    if (!subject.value || subject.value === suggestedSubject) {
+      suggestedSubject = button.dataset.contact;
+      subject.value = suggestedSubject;
+    }
     statusText.textContent = '';
     $('#contact').showModal();
   };

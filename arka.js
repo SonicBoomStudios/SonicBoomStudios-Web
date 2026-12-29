@@ -125,6 +125,3 @@ $('#copy').onclick = async () => {
   }
   setTimeout(() => $('#copy').textContent = 'Copy code', 2200);
 };
-$('#specs button').addEventListener('click', () => {
-  if (!form.elements.subject.value) form.elements.subject.value = 'ArkaEngine inquiry';
-});

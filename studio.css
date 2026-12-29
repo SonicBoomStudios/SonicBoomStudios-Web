@@ -181,3 +181,37 @@ input,textarea{font:inherit;padding:12px;background:#090d13;border:1px solid var
   #viewer .media button{top:calc(100% + 5px)}
   #caption{padding:18px 62px;font-size:14px}
 }
+
+/* App licensing */
+.license-directory,.licensing{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:32px;
+  border-top:1px solid var(--line);
+}
+.license-directory{margin-top:56px;padding-top:36px;flex-direction:column;align-items:stretch}
+.license-directory h3{margin:0}
+#license-links{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+#license-links a{display:grid;grid-template-columns:1fr auto;align-content:start;gap:10px;font-weight:bold;padding:18px 0;border-top:1px solid var(--line)}
+#license-links small{grid-column:1/-1;font:400 15px/1.5 Arial,sans-serif;color:#c5ccd4}
+#license-links svg{color:var(--orange);width:18px}
+#license-links a:hover{color:var(--orange)}
+.licensing{
+  --accent:var(--violet,var(--cyan,var(--blue,#ff814f)));
+  background:linear-gradient(115deg,#111927,#090d14);
+}
+.licensing h2{font-size:clamp(38px,4.2vw,96px);margin:20px 0}
+.licensing p{max-width:44ch;margin:0}
+.licensing .price{margin-bottom:6px;color:var(--accent);font-size:clamp(24px,2vw,36px);font-weight:bold}
+.licensing-contact{border-left:2px solid var(--accent);padding-left:3vw}
+.licensing-contact button{margin-top:22px;border-color:var(--accent)}
+@media(max-width:960px){
+  .license-directory,.licensing{flex-direction:column;align-items:stretch;gap:22px}
+  .licensing-contact{padding-left:20px}
+  .licensing p{max-width:65ch}
+}
+@media(max-width:600px){
+  #license-links{grid-template-columns:1fr;gap:0}
+  .licensing-contact button{font-size:11px;padding-inline:12px}
+}

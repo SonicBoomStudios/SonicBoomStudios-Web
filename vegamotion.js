@@ -10,6 +10,3 @@ function recommendPath() {
 }
 $('.vm-guide').addEventListener('change', recommendPath);
 window.addEventListener('pageshow', recommendPath);
-$('#setup button').addEventListener('click', () => {
-  if (!form.elements.subject.value) form.elements.subject.value = 'VegaMotion inquiry';
-});

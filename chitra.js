@@ -66,6 +66,3 @@ slider.oninput = updateDivider;
 window.addEventListener('pageshow', () => { showEffect(); updateDivider(); });
 showEffect();
 updateDivider();
-$('.setup button').addEventListener('click', () => {
-  if (!form.elements.subject.value) form.elements.subject.value = 'Chitra Studio inquiry';
-});
