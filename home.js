@@ -21,7 +21,7 @@ const apps = [
   },
   {
     page: 'chitra-studio.html', title: 'Chitra Studio', category: '2D animation', cover: 'images/studio/chitra2.jpg',
-    pricing: 'First month free, then US$24.99/month',
+    pricing: 'US$99 one-time purchase · 30-day free trial at launch',
   },
   {
     page: 'vegamotion.html', title: 'VegaMotion', category: 'Video to 3D animation', cover: 'images/studio/vegamotion.jpg',
