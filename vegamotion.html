@@ -8,7 +8,9 @@
   <meta name="description" content="Turn a filmed performance into 3D character animation. VegaMotion extracts a person’s movement from video so you can bring that motion to a digital character.">
   <link rel="preload" as="font" href="assets/webfonts/anton.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="product.css">
   <script src="studio.js" defer></script>
+  <script src="product.js" defer></script>
   <link rel='stylesheet' href="vegamotion.css">
   <script src="vegamotion.js" defer></script>
 </head>
@@ -23,19 +25,37 @@
   <button id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation"><span></span><span></span></button>
 </header>
 <main>
-  <section class="vm-hero">
-    <img src="images/studio/vegamotion.jpg" fetchpriority="high" alt="Concept illustration of a runner and a matching digital figure">
+  <section class="product-hero">
     <div>
       <div class="label">Video to 3D animation</div>
       <h1>VegaMotion</h1>
-      <p>Turn a single video into editable character animation on your PC. Capture body and hand motion, correct the pose and export to FBX.</p>
-      <a class="primary" href="#workflow">How it works <svg><use href="#arrow"/></svg></a>
-      <small>Windows x64 · Development build</small>
+      <p>Turn a single video into editable character motion on your Windows PC. Refine foot contact, adjust hands and export the performance to FBX.</p>
+      <div class="product-actions">
+        <a class="primary" href="#workflow">See workflow <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="spec-link" href="#setup">Technical specs</a>
+      </div>
     </div>
-    <span>Concept artwork</span>
+    <div class="product-preview">
+      <div class="screen">
+        <img src="images/studio/vegamotion.jpg" alt="Concept illustration of a runner and a matching digital figure" fetchpriority="high">
+        <img src="images/studio/vega.svg" alt="Illustration of the joint positions of a runner" hidden loading="lazy">
+        <small>Concept artwork</small>
+      </div>
+      <div class="preview-modes" role="group" aria-label="Preview mode">
+        <button aria-pressed="true">Motion</button>
+        <button aria-pressed="false">Skeleton</button>
+      </div>
+    </div>
   </section>
-  <div class="vm-links">
-    <a href="#workflow">Workflow</a><a href="#paths">Extraction</a><a href="#results">Test results</a><a href="#tips">Filming tips</a><a href="#setup">Requirements</a><a href="#licensing">Licensing &amp; pricing</a>
+  <div class="product-tabs" aria-label="VegaMotion sections">
+    <a href="#workflow">Workflow</a>
+    <a href="#features">Features</a>
+    <a href="#paths">Extraction</a>
+    <a href="#scripting">Scripting</a>
+    <a href="#results">Performance</a>
+    <a href="#tips">Filming tips</a>
+    <a href="#setup">Specs</a>
+    <a href="#licensing" aria-label="Licensing and pricing"><span class="long-title">Licensing &amp; </span>Pricing</a>
   </div>
   <section class="block vm-split" id="workflow">
     <div>
@@ -50,6 +70,31 @@
       <li><strong>Review and correct</strong><p>Compare video and character side by side. Mark a foot as planted or an arm as hanging, then solve again using cached landmarks. Use rig handles for manual fixes.</p></li>
       <li><strong>Retarget and export</strong><p>Map the motion to your character’s rig. Export FBX with or without the mesh, or save joint rotations and root motion as .vmotion with a matching .vmcamera track.</p></li>
     </ol>
+  </section>
+  <section class="block" id="features">
+    <div class="label">Motion editing</div>
+    <h2>Refine the performance</h2>
+    <div class="product-row">
+      <div>
+        <h3>Lock a foot to the floor</h3>
+        <p>The solver estimates camera tilt and floor height from the performer’s feet. When it misses a step, mark the affected range and tell it when the foot is planted or in the air.</p>
+        <p>Corrections reuse cached landmarks. Solve again in seconds, then use the control rig to key a final adjustment to a hand or foot.</p>
+        <a href="#results" class="spec-link">See foot contact measurements</a>
+      </div>
+      <img src="images/studio/vega.svg" loading="lazy" alt="Illustration of a running pose with tracked joints">
+    </div>
+    <div class="product-row">
+      <div>
+        <h3>Hands and expression</h3>
+        <p>A separate pass fits fingers to the footage. Aim for hands at least 70 pixels across. Crossed arms, hidden fingers and prop contact may need manual adjustments.</p>
+        <p>MediaPipe reads 52 facial blendshape channels. To see them on the character, use a face rig. The GEM-X face pass is still in development.</p>
+      </div>
+      <div>
+        <h3>Retarget a take</h3>
+        <p>Both extraction paths map to VM-Humanoid v1. A rig map connects that shared skeleton to your character, so you can reuse the same take on another model.</p>
+        <p>Check the camera match in the 3D view. Export FBX with or without the mesh, or keep rotations and root motion in a .vmotion file with its companion .vmcamera track.</p>
+      </div>
+    </div>
   </section>
   <section class="block" id="paths">
     <div class="label">Extraction guide</div>
@@ -79,6 +124,47 @@
       <p><strong>GEM-X</strong> uses DirectML on AMD, Intel or NVIDIA graphics cards. It requires a fixed camera and continuous sections up to 60 seconds. Facial tracking is still being tuned.</p>
     </div>
   </section>
+  <section class="block" id="scripting">
+    <div class="label">C++ scripting</div>
+    <h2>Control a scene object</h2>
+    <div class="product-row">
+      <div>
+        <h3>Turntable preview</h3>
+        <p>Attach Spin to a scene object to rotate it around its Y axis in Play mode. At 90 degrees per second, a full turn takes four seconds.</p>
+        <p>Register the class in <code>VM_Scripts.cpp</code> and rebuild. Select the object, choose <strong>Add Script</strong> in the Inspector, then pick Spin. Adjust <code>degreesPerSecond</code> to change the speed.</p>
+        <p>This script changes the scene preview. The extracted animation stays intact.</p>
+      </div>
+      <div class="sample">
+        <div>VM_Scripts.cpp <button data-copy="spin">Copy code</button></div>
+        <pre><code id="spin"><em>class</em> Spin : <em>public</em> VM_Script
+{
+<em>public</em>:
+    <em>float</em> degreesPerSecond = 90.0f;
+
+    <em>void</em> Update(float deltaTime) override
+    {
+        Transform().rotation.y +=
+            glm::radians(degreesPerSecond) * deltaTime;
+    }
+
+    <em>void</em> Fields(VM_ScriptFields&amp; fields) override
+    {
+        fields.Float(<span>"degreesPerSecond"</span>, degreesPerSecond);
+    }
+};
+VM_REGISTER_SCRIPT(Spin)</code></pre>
+      </div>
+    </div>
+    <div class="product-row">
+      <h3>When scripts run</h3>
+      <dl>
+        <dt>Awake</dt><dd>Initialize the script when it attaches to an object.</dd>
+        <dt>Update</dt><dd>Respond to input and animate transforms each frame.</dd>
+        <dt>LateUpdate</dt><dd>Position a following camera after all Update calls.</dd>
+        <dt>OnDestroy</dt><dd>Release resources when the object or script is removed.</dd>
+      </dl>
+    </div>
+  </section>
   <section class="block" id="results">
     <div class="label">GEM-X test results</div>
     <h2>How close was the fit?</h2>
@@ -87,7 +173,18 @@
       <div><strong>5 of 7</strong><h3>Steps detected</h3><p>Walking toward the camera, the performer’s feet left the frame halfway through. The average timing error rose to 3.4 frames.</p></div>
       <div><strong>0.2–0.4%</strong><h3>Median pose error</h3><p>Measured against the image as a percentage of frame height. The 90th percentile ranged from 0.7% to 0.9%.</p></div>
     </div>
-    <small>VegaMotion project test on the “men_posing” clip, with multiple people and hands in pockets. These figures describe one test clip. The editor’s Motion Quality Report lets you check foot contacts, bone drift and pose error on your own take.</small>
+    <div class="product-row">
+      <div>
+        <h3>Foot sliding during contact</h3>
+        <p>Foot locking reduced the measured sliding speed by 75% in this test. Review the contact frames in the editor if a foot still drifts or lifts too early.</p>
+      </div>
+      <figure class="comparison-chart">
+        <figcaption>Planted foot speed · Lower is better</figcaption>
+        <div>Before locking <b>0.32 m/s</b><meter min="0" max="0.32" value="0.32" aria-label="Before locking, metres per second"></meter></div>
+        <div>After locking <b>0.08 m/s</b><meter min="0" max="0.32" value="0.08" aria-label="After locking, metres per second"></meter></div>
+      </figure>
+    </div>
+    <small>GEM-X measurements on the “men_posing” test clip, with multiple people and hands in pockets. The editor took about three minutes to extract 19.1 seconds of video on a Radeon RX 9070 XT using DirectML. Results vary with footage and hardware.</small>
   </section>
   <section class="block vm-split" id="tips">
     <div>

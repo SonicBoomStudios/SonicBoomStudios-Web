@@ -66,3 +66,13 @@ slider.oninput = updateDivider;
 window.addEventListener('pageshow', () => { showEffect(); updateDivider(); });
 showEffect();
 updateDivider();
+
+function updatePrompt() {
+  const cast = $('#cast').value.trim().replace(/^_+/, '').replace(/\s+/g, '_').toLowerCase() || 'mother';
+  const action = $('#action').value.trim() || 'opens the door';
+  $('#prompt-text').textContent = $('#framing').value + '. _' + cast + ' ' + action.replace(/[.!?]+$/, '') +
+    '. Warm hallway light spills into the dark bedroom. Keep the camera at eye level.';
+}
+$('.prompt-fields').addEventListener('input', updatePrompt);
+window.addEventListener('pageshow', updatePrompt);
+updatePrompt();

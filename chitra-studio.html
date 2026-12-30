@@ -8,7 +8,9 @@
   <meta name="description" content="Create 2D animations in Chitra Studio. Arrange artwork in layers, set the timing of each shot and preview the sequence alongside your audio.">
   <link rel="preload" as="font" href="assets/webfonts/anton.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="product.css">
   <script src="studio.js" defer></script>
+  <script src="product.js" defer></script>
   <link rel='icon' href='images/chitra/icon.png'>
   <link rel='stylesheet' href='chitra.css'>
   <script defer src='chitra.js'></script>
@@ -24,20 +26,36 @@
   <button id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation"><span></span><span></span></button>
 </header>
 <main>
-  <section class="film-hero">
-    <div class="art"><img src="images/studio/chitra2.jpg" alt="A painted storyboard frame of a child reading by the glow of a tablet" fetchpriority="high"></div>
-    <div class="film-copy">
+  <section class="product-hero">
+    <div>
       <div class="label">2D animation for Windows</div>
       <h1>Chitra Studio</h1>
-      <p>Take a short film from character sketches to the final cut. Paint storyboards, animate your cast and mix dialogue in one Windows app.</p>
-      <div class="actions">
-        <a class="primary" href="#gallery">Tour the studio <svg><use href="#arrow"/></svg></a>
-        <a href="#effects">Try the effects <svg class="up"><use href="#arrow"/></svg></a>
+      <p>Design a cast, paint storyboard frames and animate a short film. Edit dialogue, mix sound and export a 1080p MP4 in one project.</p>
+      <div class="product-actions">
+        <a class="primary" href="#gallery">Tour the studio <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="spec-link" href="#setup">Technical specs</a>
+      </div>
+    </div>
+    <div class="product-preview">
+      <div class="screen">
+        <img src="images/studio/chitra2.jpg" alt="Chitra Studio storyboard with a painted bedroom scene" fetchpriority="high">
+        <img src="images/chitra/animation.jpg" alt="Animation workspace with a shot of the flight control team" hidden loading="lazy">
+        <img src="images/chitra/sequencer.jpg" alt="Video and audio tracks in the Chitra Sequencer" hidden loading="lazy">
+      </div>
+      <div class="preview-modes" role="group" aria-label="Preview mode">
+        <button aria-pressed="true">Storyboard</button>
+        <button aria-pressed="false">Animation</button>
+        <button aria-pressed="false">Sequencer</button>
       </div>
     </div>
   </section>
-  <div class="film-strip">
-    <span>Pencil &amp; brush</span><span>Local generation</span><span>Character voices</span><span>1080p MP4 export</span><a href="#licensing">Licensing &amp; pricing</a>
+  <div class="product-tabs" aria-label="Chitra Studio sections">
+    <a href="#gallery">Studio tour</a>
+    <a href="#features">Features</a>
+    <a href="#prompts">Prompts</a>
+    <a href="#effects">Effects</a>
+    <a href="#setup">Specs</a>
+    <a href="#licensing" aria-label="Licensing and pricing"><span class="long-title">Licensing &amp; </span>Pricing</a>
   </div>
   <section class="block" id="gallery" aria-label="Chitra Studio tour" aria-roledescription="carousel">
     <div class="label">Inside Chitra Studio</div>
@@ -70,6 +88,63 @@
       </div>
     </div>
   </section>
+  <section class="block modes" id="features">
+    <div class="label">Animation modes</div>
+    <h2>Bring a slide to life</h2>
+    <div class="mode-grid">
+      <article><h3>Poses</h3><p>Describe key poses and keep the rest of the frame still. Set the rhythm from 2 to 24 poses per second.</p></article>
+      <article><h3>Film</h3><p>Turn a painted frame into a few seconds of continuous motion. Describe the action and camera movement.</p></article>
+      <article><h3>Sound</h3><p>Describe what moves and what you hear. LTX-2.5 creates a clip with sound, up to ten seconds long.</p></article>
+      <article><h3>Speak</h3><p>Give a character a line in their saved voice. Lip-sync follows the dialogue, and you can add lines to build a conversation.</p></article>
+    </div>
+    <div class="product-row">
+      <img loading="lazy" src="images/chitra/characters.jpg" alt="Character reference, palette and turnaround views">
+      <div>
+        <div class="label">Character continuity</div>
+        <h3>Keep the cast consistent</h3>
+        <p>Start from a description or select a character in your own artwork. Add front, side and back views to a concept sheet, then reuse the same face and outfit by name across slides.</p>
+        <p>Choose Pencil, Brush or Pencil + Brush. A saved style sample guides the project’s monochrome or watercolour look.</p>
+        <a class="spec-link" href="#prompts">Build a shot prompt</a>
+      </div>
+    </div>
+    <div class="product-row">
+      <div>
+        <div class="label">Editing and sound</div>
+        <h3>Cut to the dialogue</h3>
+        <p>Generate a line with the character’s saved voice. Trim silence, normalize levels and fade between takes in the waveform editor before sending the line to the timeline.</p>
+        <p>Combine up to 16 video and 16 audio tracks. Slip a shot against the dialogue, ease into a close-up, or layer a colour effect across several cuts. Export H.264 video and AAC sound at 1080p, 24 fps.</p>
+      </div>
+      <img loading="lazy" src="images/chitra/sequencer.jpg" alt="Video and dialogue clips arranged in the Sequencer">
+    </div>
+  </section>
+  <section class="block" id="prompts">
+    <div class="label">Storyboard prompts</div>
+    <h2>Direct a shot</h2>
+    <div class="product-row">
+      <div>
+        <p>Choose a framing and describe the action. The example uses <code>_mother</code> to reference a saved character named Mother. Replace it with a name from your cast.</p>
+        <div class="prompt-fields">
+          <label>Framing<select id="framing"><option>Medium shot</option><option>Wide shot</option><option>Close-up</option></select></label>
+          <label>Character name<input id="cast" value="Mother" maxlength="36"></label>
+          <label>Action<input id="action" value="opens the bedroom door and looks inside" maxlength="180"></label>
+        </div>
+      </div>
+      <div class="sample">
+        <div>Storyboard <button data-copy="prompt-text">Copy prompt</button></div>
+        <p id="prompt-text" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="product-row">
+      <div>
+        <h3>Set the key poses</h3>
+        <p>In Poses mode, separate each pose with a semicolon. Keep the setting fixed and change one gesture at a time. Try a two-second test first, then lock the seed to compare revisions.</p>
+      </div>
+      <div class="sample">
+        <div>Poses <button data-copy="pose-text">Copy poses</button></div>
+        <p id="pose-text">Hand on the door handle; turns the handle; opens the door a little; leans forward and looks into the room</p>
+      </div>
+    </div>
+  </section>
   <section class="block" id="effects">
     <div class="label">Picture effects</div>
     <h2>One shot, 42 looks</h2>
@@ -88,17 +163,7 @@
       </div>
     </div>
   </section>
-  <section class="block modes">
-    <div class="label">Animation modes</div>
-    <h2>Bring a slide to life</h2>
-    <div class="mode-grid">
-      <article><h3>Poses</h3><p>Describe key poses and keep the rest of the frame still. Set the rhythm from 2 to 24 poses per second.</p></article>
-      <article><h3>Film</h3><p>Turn a painted frame into a few seconds of continuous motion. Describe the action and camera movement.</p></article>
-      <article><h3>Sound</h3><p>Describe what moves and what you hear. LTX-2.5 creates a clip with sound, up to ten seconds long.</p></article>
-      <article><h3>Speak</h3><p>Give a character a line in their saved voice. Lip-sync follows the dialogue, and you can add lines to build a conversation.</p></article>
-    </div>
-  </section>
-  <section class="block setup">
+  <section class="block setup" id="setup">
     <div>
       <div class="label">Windows 10 &amp; 11</div>
       <h2>Studio setup</h2>
@@ -109,8 +174,20 @@
       <details open><summary>What runs on my PC?</summary><p>Pictures, animation, lip-sync and character voices run locally after the initial model downloads. Projects share models, and each film keeps its own cast, shots and audio in one folder.</p></details>
       <details><summary>Which features go online?</summary><p>Optional prompt writing sends slide or sample-video frames to Anthropic’s Claude. Optional sound generation uses ElevenLabs credits. Both services require your own API keys.</p></details>
       <details><summary>What hardware has been tested?</summary><p>The film models were tested on a Radeon RX 9070 XT with 16 GB of graphics memory and 64 GB of system RAM. Minimum requirements are unconfirmed. Cards with less memory have yet to be tested.</p></details>
-      <details><summary>How large are the models?</summary><p>Film with sound downloads about 41 GB and keeps about 29 GB. Silent film needs about 11 GB and lip-sync about 13 GB. Poses needs no additional animation model.</p></details>
       <details><summary>What can I export?</summary><p>Export films as 1080p MP4, artwork as PNG and audio as WAV.</p></details>
+    </div>
+    <div class="product-row wide">
+      <div>
+        <div class="label">Model storage</div>
+        <h3>Plan your disk space</h3>
+        <p>Each project uses the same installed models. Film with sound downloads about 41 GB and keeps about 29 GB after setup. Poses uses the picture model without a separate animation download.</p>
+      </div>
+      <figure class="comparison-chart">
+        <figcaption>Approximate disk space per model</figcaption>
+        <div>Film with sound <b>29 GB</b><meter min="0" max="29" value="29" aria-label="Film with sound, GB"></meter></div>
+        <div>Lip-sync <b>13 GB</b><meter min="0" max="29" value="13" aria-label="Lip-sync, GB"></meter></div>
+        <div>Silent film <b>11 GB</b><meter min="0" max="29" value="11" aria-label="Silent film, GB"></meter></div>
+      </figure>
     </div>
   </section>
   <section class="block licensing" id="licensing" aria-labelledby="licensing-title">
